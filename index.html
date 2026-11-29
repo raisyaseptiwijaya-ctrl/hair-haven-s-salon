@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hair Haven's - Salon Kecantikan</title>
+    <style>
+        body {
+            background-color: #F4C2C2; /* Baby Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #4A3B32;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #FFF5F7;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        img {
+            width: 220px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            margin: 10px 0 5px 0;
+            color: #3D4A35;
+        }
+        .alamat {
+            margin-bottom: 25px;
+            color: #6B5B53;
+        }
+        .btn-layanan {
+            display: inline-block;
+            background-color: #D48C9E;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            margin: 5px 10px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .btn-layanan:hover {
+            background-color: #B86B7E;
+        }
+        .form-section {
+            text-align: left;
+            border-top: 1px solid #E8B4BC;
+            margin-top: 25px;
+            padding-top: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #D48C9E;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #3D4A35;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Gambar Logo di Paling Atas Tengah -->
+        <img src="https://lh3.googleusercontent.com/d/1AOySVkwEfP4lx1Z_mkPdrxgJUZYassrD" alt="Logo Hair Haven's">
+        <!-- Judul dan Alamat -->
+        <h1>Hair Haven's</h1>
+        <p class="alamat">Jl. Kemang Raya No. 04 Jakarta Selatan</p>
+
+        <!-- Button PDF -->
+        <a href="https://drive.google.com/file/d/1pAP2usjQjXUk3YGxTZFFK5eXpMyAJp3b/view?usp=drivesdk" target="_blank" class="btn-layanan">Pricelist</a>
+        <a href="https://drive.google.com/file/d/1KS7_wYBCJMIUbQIqqqt77q9e2-JjMolj/view?usp=drivesdk" target="_blank" class="btn-layanan">Reservasi</a>
+
+        <!-- Kolom Input -->
+        <div class="form-section">
+            <h3 style="text-align:center; color:#3D4A35;">Data Pengunjung</h3>
+           <form id="formPengunjung" onsubmit="alert('Data berhasil dikirim!'); return false;">
+    <div class="form-group">
+        <label>Nama:</label>
+        <input type="text" id="inputNama" placeholder="Masukkan nama lengkap" required>
+    </div>
+    <div class="form-group">
+        <label>Nomor Telepon:</label>
+        <input type="tel" id="inputTelepon" placeholder="Masukkan nomor telepon" required>
+    </div>
+    <div class="form-group">
+        <label>Sosial Media:</label>
+        <input type="text" id="inputSosmed" placeholder="Masukkan akun sosial media" required>
+    </div>
+    <button type="submit" id="btnKirim">Kirim Data</button>
+</form>
+        </div>
+    </div>
+<script>
+    const namaInput = document.getElementById("inputNama");
+    const teleponInput = document.getElementById("inputTelepon");
+    const sosmedInput = document.getElementById("inputSosmed");
+    const btnKirim = document.getElementById("btnKirim");
+
+    function cekKelengkapanData() {
+        const semuaTerisi =
+            namaInput.value.trim() !== "" &&
+            teleponInput.value.trim() !== "" &&
+            sosmedInput.value.trim() !== "";
+
+        if (semuaTerisi) {
+            btnKirim.style.backgroundColor = "#1E88E5";
+            btnKirim.style.color = "#FFFFFF";
+        } else {
+            btnKirim.style.backgroundColor = "#3D4A35";
+            btnKirim.style.color = "#FFFFFF";
+        }
+    }
+
+    namaInput.addEventListener("input", cekKelengkapanData);
+    teleponInput.addEventListener("input", cekKelengkapanData);
+    sosmedInput.addEventListener("input", cekKelengkapanData);
+</script>
+</body>
+</html>
